@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasnuma Tabassum | Professional Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6f8ff, #eefcff, #fff6fb);
+      color: #1f2937;
+    }
+
+    a {
+      text-decoration: none;
+      color: #2563eb;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, #0f172a, #1d4ed8, #9333ea);
+      color: white;
+      padding: 28px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .profile-top {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .profile-top img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.25);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      margin-bottom: 14px;
+      background: white;
+    }
+
+    .profile-top h1 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .profile-top p {
+      font-size: 13px;
+      color: #dbeafe;
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .nav button {
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: linear-gradient(90deg, #06b6d4, #ec4899);
+      transform: translateX(3px);
+    }
+
+    .sidebar-footer {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 13px;
+      color: #e0f2fe;
+      line-height: 1.7;
+    }
+
+    .main {
+      margin-left: 280px;
+      width: calc(100% - 280px);
+      padding: 30px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255,255,255,0.65);
+      width: 100%;
+    }
+
+    .hero {
+      display: block;
+      width: 100%;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #2563eb;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h2 {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h3 {
+      font-size: 18px;
+      color: #db2777;
+      font-weight: 600;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .hero-text p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mini-box {
+      border-radius: 18px;
+      padding: 14px;
+      color: white;
+      font-size: 14px;
+      line-height: 1.7;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+    }
+
+    .c1 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .c2 { background: linear-gradient(135deg, #d946ef, #ec4899); }
+    .c3 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    .c4 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .about-box p,
+    .item-text,
+    .timeline-item ul li {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #475569;
+    }
+
+    .timeline-item,
+    .edu-item,
+    .project-item,
+    .award-item,
+    .contact-item {
+      background: white;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      border-left: 6px solid #38bdf8;
+    }
+
+    .timeline-item:nth-child(2) { border-left-color: #ec4899; }
+    .timeline-item:nth-child(3) { border-left-color: #10b981; }
+    .project-item:nth-child(2) { border-left-color: #f59e0b; }
+    .award-item:nth-child(2) { border-left-color: #8b5cf6; }
+    .award-item:nth-child(3) { border-left-color: #10b981; }
+
+    .item-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .item-meta {
+      color: #7c3aed;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+
+    .timeline-item ul {
+      padding-left: 20px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .icon1 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .icon2 { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .icon3 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    .icon4 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .icon5 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+    .icon6 { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+    .icon7 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+    .icon8 { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .icon9 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+
+    .skill-card h4 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #64748b;
+    }
+
+    .two-col,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .two-col,
+      .contact-grid,
+      .skills-grid,
+      .mini-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+
+      .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+      }
+
+      .container {
+        flex-direction: column;
+      }
+
+      .two-col,
+      .contact-grid,
+      .skills-grid,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="profile-top">
+        <img src="Tasnuma.jpg" alt="Tasnuma Tabassum">
+        <h1>TASNUMA TABASSUM</h1>
+        <p>Quality Assurance Officer (Track-2), FDA Approved at Beximco Pharmaceuticals Ltd.</p>
+      </div>
+
+      <div class="nav">
+        <button class="nav-btn active" onclick="showPage('home', this)">🏠 Home</button>
+        <button class="nav-btn" onclick="showPage('about', this)">🙋 About</button>
+        <button class="nav-btn" onclick="showPage('experience', this)">💼 Experience</button>
+        <button class="nav-btn" onclick="showPage('education', this)">🎓 Education</button>
+        <button class="nav-btn" onclick="showPage('projects', this)">🚀 Projects</button>
+        <button class="nav-btn" onclick="showPage('skills', this)">✨ Skills</button>
+        <button class="nav-btn" onclick="showPage('awards', this)">🏆 Honors</button>
+        <button class="nav-btn" onclick="showPage('contact', this)">📩 Contact</button>
+      </div>
+
+      
+    </aside>
+
+    <main class="main">
+
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="card hero-text">
+            <div class="badge">Pharmaceutical Science • Quality Assurance • Career Growth</div>
+            <h2>TASNUMA TABASSUM</h2>
+            <h3>Quality Assurance Officer (Track-2), FDA Approved at Beximco Pharmaceuticals Ltd.</h3>
+            <p>
+              A dedicated pharmaceutical science professional who is enthusiastic and passionate about her career. She is seeking a competitive career opportunity where she can apply her aptitude, creativity, and expertise to do something novel and continuously expand her knowledge.
+            </p>
+            <p>
+              She has academic and practical experience in pharmaceutical sciences, quality assurance, hospital pharmacy, documentation, GMP, regulatory affairs, and professional development in the healthcare and pharmaceutical sector.
+            </p>
+
+            <div class="mini-grid">
+              <div class="mini-box c1"><strong>Current Role</strong><br>Quality Assurance Officer</div>
+              <div class="mini-box c2"><strong>Organization</strong><br>Beximco Pharmaceuticals Ltd.</div>
+              <div class="mini-box c3"><strong>Location</strong><br>Dhaka, Bangladesh</div>
+              <div class="mini-box c4"><strong>Field</strong><br>Pharmaceutical Sciences</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="card about-box">
+          <div class="section-title">About Me</div>
+          <div class="section-subtitle">Pharmaceutical science background with passion for quality and professional growth</div>
+          <p>
+            A person having a background of pharmaceutical science who is enthusiastic and passionate about her career. She looks forward to a competitive career opportunity where she can apply her aptitude, creativity, and expertise to do something novel and expand her knowledge.
+          </p>
+          <p>
+            Her professional journey reflects growing experience in quality assurance, pharmaceutical operations, hospital pharmacy exposure, documentation, and regulatory-driven work environments.
+          </p>
+          <p>
+            With a strong academic foundation from the University of Dhaka and practical experience in major institutions, she is focused on building a meaningful and impactful career in the pharmaceutical sector.
+          </p>
+        </div>
+      </section>
+
+      <section id="experience" class="page">
+        <div class="section-title">Experience</div>
+        <div class="section-subtitle">Professional and internship experience in pharmaceutical and healthcare settings</div>
+
+        <div class="timeline-item">
+          <div class="item-title">Quality Assurance Officer (Track-2), FDA Approved</div>
+          <div class="item-meta">Beximco Pharmaceuticals Ltd. | Apr 2022 - May 2024 | Dhaka, Bangladesh</div>
+          <div class="item-text">
+            Worked in quality assurance within an FDA approved pharmaceutical environment, supporting professional quality practices, compliance, documentation, and operational responsibilities.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="item-title">Internship Trainee</div>
+          <div class="item-meta">Dhaka Medical College and Hospital | Aug 2019 | Dhaka, Bangladesh</div>
+          <div class="item-text">
+            Gained practical exposure in Pharmacy, Cardiology, Pediatrics, Nephrology, Medicine, Surgery, and Emergency departments.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="item-title">Internship Trainee</div>
+          <div class="item-meta">Aristopharma Ltd. | Apr 2019 | Dhaka, Bangladesh</div>
+          <div class="item-text">
+            Visited different departments including Production, Quality Assurance, Quality Control, Warehouse, Engineering, and Training. Prepared presentations on assigned topics and acquired practical knowledge of pharmaceutical operations.
+          </div>
+        </div>
+      </section>
+
+      <section id="education" class="page">
+        <div class="section-title">Education</div>
+        <div class="section-subtitle">Academic qualifications</div>
+
+        <div class="edu-item">
+          <div class="item-title">Master's Degree</div>
+          <div class="item-meta">University of Dhaka | Aug 2019 - Dec 2021</div>
+          <div class="item-text">Pharmaceutical Sciences</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="item-title">Bachelor of Pharmacy - BPharm</div>
+          <div class="item-meta">University of Dhaka | Jan 2014 - Feb 2019</div>
+          <div class="item-text">Pharmacy</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="item-title">HSC</div>
+          <div class="item-meta">Bogra Cantonment Public School & College, Bogra | Jul 2011 - Jul 2013</div>
+          <div class="item-text">Science</div>
+        </div>
+      </section>
+
+      <section id="projects" class="page">
+        <div class="section-title">Projects</div>
+        <div class="section-subtitle">Research and academic projects</div>
+
+        <div class="project-item">
+          <div class="item-title">Formulations & Evaluation of Bilayer Tablets Containing Amlodipine Besylate & Celecoxib</div>
+          <div class="item-meta">Jun 2022 - Present</div>
+          <div class="item-text">
+            Academic and research-focused project related to pharmaceutical formulation and evaluation.
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="item-title">Emergence & Prospect of Telemedicine Due to COVID-19 Pandemic in Bangladesh</div>
+          <div class="item-meta">Associated with University of Dhaka</div>
+          <div class="item-text">
+            Explored the growth, impact, and future prospects of telemedicine in Bangladesh in the context of the COVID-19 pandemic.
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="page">
+        <div class="section-title">Skills</div>
+        <div class="section-subtitle">Professional strengths and technical capabilities</div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon icon1">📘</div>
+            <h4>Quality Assurance</h4>
+            <p>Quality-focused professional capability in regulated pharmaceutical environments.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon2">📝</div>
+            <h4>SOP</h4>
+            <p>Knowledge of Standard Operating Procedure preparation and documentation.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon3">🏭</div>
+            <h4>GMP</h4>
+            <p>Understanding of Good Manufacturing Practice in pharmaceutical settings.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon4">📊</div>
+            <h4>Microsoft Excel</h4>
+            <p>Data organization, reporting, and analytical support using Excel.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon5">💊</div>
+            <h4>Pharmacy Practice</h4>
+            <p>Academic and applied exposure to pharmacy-related professional work.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon6">🏥</div>
+            <h4>Hospital Pharmacy</h4>
+            <p>Practical hospital exposure through internship training.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon7">⚖️</div>
+            <h4>Regulatory Affairs</h4>
+            <p>Knowledge of compliance and regulatory requirements in pharma.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon8">📂</div>
+            <h4>Documentation</h4>
+            <p>Professional documentation and structured reporting capability.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon icon9">👥</div>
+            <h4>Leadership & Analysis</h4>
+            <p>Leadership, organization skills, analytical skills, and data analysis capability.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="awards" class="page">
+        <div class="section-title">Honors & Awards</div>
+        <div class="section-subtitle">Academic recognition and scholarships</div>
+
+        <div class="award-item">
+          <div class="item-title">National Science and Technology Fellowship</div>
+          <div class="item-meta">Ministry of Science & Technology, Bangladesh | Apr 2021</div>
+          <div class="item-text">Associated with University of Dhaka.</div>
+        </div>
+
+        <div class="award-item">
+          <div class="item-title">Japan Sumitomo Scholarship</div>
+          <div class="item-meta">Japan Sumitomo Corporation | Jul 2015</div>
+          <div class="item-text">Associated with University of Dhaka.</div>
+        </div>
+
+        <div class="award-item">
+          <div class="item-title">HSC Board Scholarship</div>
+          <div class="item-meta">Associated with Bogra Cantonment Public School & College, Bogra</div>
+          <div class="item-text">Awarded in recognition of academic achievement.</div>
+        </div>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="section-title">Contact</div>
+        <div class="section-subtitle">Professional contact information</div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>📍 Location</strong>
+            <div class="item-text">Dhaka, Dhaka, Bangladesh</div>
+          </div>
+
+          <div class="contact-item">
+            <strong>🏢 Current Organization</strong>
+            <div class="item-text">Beximco Pharmaceuticals Ltd.</div>
+          </div>
+
+          <div class="contact-item">
+            <strong>💼 Current Position</strong>
+            <div class="item-text">Quality Assurance Officer (Track-2), FDA Approved</div>
+          </div>
+
+          <div class="contact-item">
+            <strong>🎓 Academic Institution</strong>
+            <div class="item-text">University of Dhaka</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          © 2026 Tasnuma Tabassum. All rights reserved.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function showPage(pageId, clickedBtn) {
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+
+      document.getElementById(pageId).classList.add('active');
+
+      var buttons = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].classList.remove('active');
+      }
+
+      clickedBtn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
